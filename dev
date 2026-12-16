@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export KOMEKURA_VIDEO=${1:-sm9}
+export LANGUAGE=ja
+if [ "$#" -gt 1 ] || ! printf '%s\n' "$KOMEKURA_VIDEO" | grep -Eq '^[a-z]{0,5}[0-9]+$'; then
+  echo '使い方: ./dev [動画ID]' >&2
+  exit 1
+fi
+[ -x node_modules/.bin/wxt ] || npm ci --no-audit --no-fund
+if [ -z "${CHROMIUM_PATH:-}" ] && ! command -v chromium >/dev/null; then
+  exec nix shell nixpkgs#chromium -c sh -c 'export CHROMIUM_PATH=$(command -v chromium); exec node_modules/.bin/wxt'
+fi
+exec node_modules/.bin/wxt

@@ -1,0 +1,14 @@
+{
+  "name": "komekura",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "./dev",
+    "build": "wxt build",
+    "zip": "zip -r -FS Komekura-release.zip CA"
+  },
+  "devDependencies": {
+    "web-ext": "^10.9.0",
+    "wxt": "0.21.5"
+  }
+}

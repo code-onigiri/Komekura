@@ -1,0 +1,9 @@
+{
+ "manifest_version":3,"name":"コメ蔵 ｜ 動画内で職人コメを発掘","version":"0.2.0",
+ "action":{"default_title":"職人コメを開閉"},
+ "background":{"service_worker":"open.js"},
+ "permissions":["unlimitedStorage"],
+ "host_permissions":["https://www.nicovideo.jp/*","https://nvapi.nicovideo.jp/*","https://*.nvcomment.nicovideo.jp/*"],
+ "content_scripts":[{"matches":["https://www.nicovideo.jp/*"],"js":["bundle.js","panel.js"]}],
+ "web_accessible_resources":[{"resources":["index.html"],"matches":["https://www.nicovideo.jp/*"]}]
+}

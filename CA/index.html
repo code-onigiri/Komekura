@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<title>職人コメ</title>
+<link rel="stylesheet" href="style.css">
+<header>
+ <button class="main" id="watch">職人コメを重ねる</button>
+ <button id="dig" title="通常コメントも端末に保存します">過去ログを取得</button>
+ <button id="stop" disabled>一時停止</button>
+ <span id="status" role="status"></span>
+</header>
+<details id="options">
+ <summary>詳細・作品を選ぶ</summary>
+ <main>
+  <div class="row"><select id="mode" aria-label="絞り込み"><option>職人候補</option><option>全グループ</option><option>保護済み</option></select>
+   <input id="q" type="search" placeholder="本文検索" aria-label="本文検索"><span id="count"></span></div>
+  <div id="list"></div><button id="more" hidden>さらに表示</button>
+  <section id="selection" hidden>
+   <div class="row"><b id="title"></b><button class="main" id="show">動画で見る</button><button id="pin">保護</button><button id="save">作品 JSON</button></div>
+   <details><summary>構成コメント・判定根拠</summary><pre id="raw"></pre></details>
+  </section>
+ </main>
+ <details id="connection"><summary>過去ログ接続テスト</summary><fieldset id="diagnostics"></fieldset></details>
+ <details><summary>保存・読み込み</summary>
+  <div class="row"><select id="library" aria-label="保存動画"></select><input id="vid" aria-label="動画ID または URL" placeholder="動画ID または URL"><button id="fresh">最新から再走査</button></div>
+  <small>取得中は動画ページを開いたままにしてください。通常コメントもすべて端末に保存します。</small>
+  <footer><button id="exportAll">全件 JSON 保存</button><label>JSON 読込 <input type="file" id="file" accept=".json"></label><button id="del">この動画の保存を削除</button></footer>
+ </details>
+</details>
+<script src="preact.umd.js"></script><script src="probe.js"></script><script src="app.js"></script>
+</html>
